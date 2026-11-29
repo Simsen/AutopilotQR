@@ -61,7 +61,7 @@ AutopilotQR requests these **delegated Microsoft Graph scopes**:
 | `DeviceManagementConfiguration.Read.All` | Read Device Preparation policies for selection. |
 | `User.Read` | Identify the signed-in account and tenant. |
 
-The hosted app uses **MSAL.js with authorization code + PKCE**; it does not use a client secret. Authentication tokens and association data are processed in the browser and sent to Microsoft services, **not to a developer-hosted backend**. The project states that it does not collect application telemetry. The destination tenant must be confirmed before import.
+The hosted app uses **MSAL.js with authorization code + PKCE**; it does not use a client secret. Authentication tokens and association data are processed in the browser and sent to Microsoft services, **not to a developer-hosted backend**. autopilotqr.app counts page visits with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) (no cookies, no stored IP addresses); tokens and QR payloads never go to Cloudflare. The destination tenant must be confirmed before import.
 
 > [!NOTE]
 > Delegated OAuth consent does **not** replace Intune RBAC. A successful sign-in does not guarantee that a user is authorized to associate devices.
@@ -128,6 +128,8 @@ Browser camera access requires **HTTPS** or a trustworthy local origin such as `
 1. In your fork: **Settings → Pages → Source: GitHub Actions**.
 2. Set repository **Actions variables**: `VITE_CLIENT_ID` and optionally `PAGES_DOMAIN`.
 3. Push a release tag to trigger the configured deployment workflow.
+
+The Cloudflare Web Analytics snippet is only added when GitHub Actions builds `Simsen/AutopilotQR`, so forks and local builds don't report to it.
 
 ```bash
 git tag v0.1.0
