@@ -132,9 +132,9 @@ export function Landing({ onSignIn, error }: { onSignIn: () => void; error: stri
           <summary>Privacy &amp; security</summary>
           <div className="faq-body">
             <ul>
-              <li>Static site — no backend, no analytics, no telemetry.</li>
+              <li>Static site — no backend. Page visits are counted with Cloudflare Web Analytics, without cookies; tokens and QR data never go to Cloudflare.</li>
               <li>Sign-in with Microsoft (MSAL, auth code + PKCE). No secrets anywhere.</li>
-              <li>Strict Content Security Policy: the page can only talk to Microsoft sign-in and Microsoft Graph.</li>
+              <li>Strict Content Security Policy: the page can only talk to Microsoft sign-in, Microsoft Graph and the Cloudflare analytics beacon.</li>
               <li>The target tenant (name and ID) must be confirmed before every import.</li>
               <li>
                 Open source —{" "}
