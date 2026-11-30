@@ -61,7 +61,7 @@ AutopilotQR requests these **delegated Microsoft Graph scopes**:
 | `DeviceManagementConfiguration.Read.All` | Read Device Preparation policies for selection. |
 | `User.Read` | Identify the signed-in account and tenant. |
 
-The hosted app uses **MSAL.js with authorization code + PKCE**; it does not use a client secret. Authentication tokens and association data are processed in the browser and sent to Microsoft services, **not to a developer-hosted backend**. autopilotqr.app counts page visits with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) (no cookies, no stored IP addresses); tokens and QR payloads never go to Cloudflare. The destination tenant must be confirmed before import.
+The hosted app uses **MSAL.js with authorization code + PKCE**; it does not use a client secret. Tokens are cached in the browser tab's `sessionStorage`, so they are gone when you close the tab. Authentication tokens and association data are processed in the browser and sent to Microsoft services, **not to a developer-hosted backend**. autopilotqr.app counts page visits with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) (no cookies, no stored IP addresses); tokens and QR payloads never go to Cloudflare. The destination tenant must be confirmed before import.
 
 > [!NOTE]
 > Delegated OAuth consent does **not** replace Intune RBAC. A successful sign-in does not guarantee that a user is authorized to associate devices.

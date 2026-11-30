@@ -13,7 +13,8 @@ export const msal = new PublicClientApplication({
     redirectUri: REDIRECT_URI,
     postLogoutRedirectUri: REDIRECT_URI,
   },
-  cache: { cacheLocation: "localStorage" },
+  // sessionStorage: tokens live only as long as the tab, never shared across tabs or kept after closing it.
+  cache: { cacheLocation: "sessionStorage" },
 });
 
 let ready: Promise<AccountInfo | null> | null = null;
